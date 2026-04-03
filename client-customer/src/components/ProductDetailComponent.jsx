@@ -19,74 +19,64 @@ class ProductDetail extends Component {
 
     if (prod != null) {
       return (
-        <div className="align-center">
-          <h2 className="text-center">PRODUCT DETAILS</h2>
+        <div className="product-detail-container">
+  <div className="product-detail-content">
+    {/* Hình ảnh sản phẩm */}
+    <div className="product-detail-img">
+      <img
+        src={'data:image/jpg;base64,' + prod.image}
+        alt="Product"
+      />
+    </div>
 
-          <figure className="caption-right">
-            <img
-              src={'data:image/jpg;base64,' + prod.image}
-              width="400px"
-              height="400px"
-              alt=""
-            />
-
-            <figcaption>
-              <form>
-                <table>
-                  <tbody>
-                    <tr>
-                      <td align="right">ID:</td>
-                      <td>{prod._id}</td>
-                    </tr>
-
-                    <tr>
-                      <td align="right">Name:</td>
-                      <td>{prod.name}</td>
-                    </tr>
-
-                    <tr>
-                      <td align="right">Price:</td>
-                      <td>{prod.price}</td>
-                    </tr>
-
-                    <tr>
-                      <td align="right">Category:</td>
-                      <td>{prod.category.name}</td>
-                    </tr>
-
-                    {/* Quantity */}
-                    <tr>
-                      <td align="right">Quantity:</td>
-                      <td>
-                        <input
-                          type="number"
-                          min="1"
-                          max="99"
-                          value={this.state.txtQuantity}
-                          onChange={(e) =>
-                            this.setState({ txtQuantity: e.target.value })
-                          }
-                        />
-                      </td>
-                    </tr>
-
-                    {/* Add to cart */}
-                    <tr>
-                      <td></td>
-                      <td>
-                        <input
-                          type="submit"
-                          value="ADD TO CART"
-                          onClick={(e) => this.btnAdd2CartClick(e)}
-                        />
-                      </td>
-                    </tr>
-                  </tbody>
-                </table>
-              </form>
-            </figcaption>
-          </figure>
-        </div>
+    {/* Thông tin sản phẩm */}
+    <div className="product-detail-info">
+      <h2>PRODUCT DETAILS</h2>
+      <table>
+        <tbody>
+          <tr>
+            <td>ID:</td>
+            <td>{prod._id}</td>
+          </tr>
+          <tr>
+            <td>Name:</td>
+            <td>{prod.name}</td>
+          </tr>
+          <tr>
+            <td>Price:</td>
+            <td>{prod.price}</td>
+          </tr>
+          <tr>
+            <td>Category:</td>
+            <td>{prod.category.name}</td>
+          </tr>
+          <tr>
+            <td>Quantity:</td>
+            <td>
+              <input
+                type="number"
+                min="1"
+                max="99"
+                value={this.state.txtQuantity}
+                onChange={(e) => this.setState({ txtQuantity: e.target.value })}
+              />
+            </td>
+          </tr>
+          <tr>
+            <td></td>
+            <td>
+              <input
+                type="submit"
+                value="ADD TO CART"
+                onClick={(e) => this.btnAdd2CartClick(e)}
+              />
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
       );
     }
 

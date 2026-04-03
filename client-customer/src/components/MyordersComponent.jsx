@@ -64,50 +64,74 @@ class Myorders extends Component {
     }
 
     return (
-      <div>
+      <div className="orders-container">
         {/* ORDER LIST */}
         <div className="align-center">
-          <h2 className="text-center">ORDER LIST</h2>
+          <h2>ORDER LIST</h2>
 
-          <table className="datatable" border="1">
-            <tbody>
-              <tr className="datatable">
+          <table className="datatable">
+            <thead>
+              <tr>
                 <th>ID</th>
-                <th>Creation date</th>
-                <th>Cust. name</th>
-                <th>Cust. phone</th>
+                <th>Creation Date</th>
+                <th>Customer Name</th>
+                <th>Customer Phone</th>
                 <th>Total</th>
                 <th>Status</th>
               </tr>
-
-              {orders}
+            </thead>
+            <tbody>
+              {this.state.orders.map((item) => (
+                <tr key={item._id} onClick={() => this.trItemClick(item)}>
+                  <td>{item._id}</td>
+                  <td>{new Date(item.cdate).toLocaleString()}</td>
+                  <td>{item.customer.name}</td>
+                  <td>{item.customer.phone}</td>
+                  <td>{item.total}</td>
+                  <td className={`order-status ${item.status}`}>{item.status}</td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>
 
         {/* ORDER DETAIL */}
-        {this.state.order ? (
-          <div className="align-center">
-            <h2 className="text-center">ORDER DETAIL</h2>
+        {this.state.order && (
+          <div className="order-details-container">
+            <h2>ORDER DETAIL</h2>
 
-            <table className="datatable" border="1">
-              <tbody>
-                <tr className="datatable">
+            <table className="datatable">
+              <thead>
+                <tr>
                   <th>No.</th>
-                  <th>Prod. ID</th>
-                  <th>Prod. name</th>
+                  <th>Product ID</th>
+                  <th>Product Name</th>
                   <th>Image</th>
                   <th>Price</th>
                   <th>Quantity</th>
                   <th>Amount</th>
                 </tr>
-
-                {items}
+              </thead>
+              <tbody>
+                {this.state.order.items.map((item, index) => (
+                  <tr key={item.product._id}>
+                    <td>{index + 1}</td>
+                    <td>{item.product._id}</td>
+                    <td>{item.product.name}</td>
+                    <td>
+                      <img
+                        src={'data:image/jpg;base64,' + item.product.image}
+                        alt={item.product.name}
+                      />
+                    </td>
+                    <td>{item.product.price}</td>
+                    <td>{item.quantity}</td>
+                    <td>{item.product.price * item.quantity}</td>
+                  </tr>
+                ))}
               </tbody>
             </table>
           </div>
-        ) : (
-          <div />
         )}
       </div>
     );

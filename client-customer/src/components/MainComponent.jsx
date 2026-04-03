@@ -2,7 +2,9 @@ import React, { Component } from 'react';
 import { Routes, Route, Navigate } from 'react-router-dom';
 
 import Menu from './MenuComponent';
-import Inform from './InformComponent';
+// ❌ bỏ Inform
+// import Inform from './InformComponent';
+
 import Home from './HomeComponent';
 import Product from './ProductComponent';
 import ProductDetail from './ProductDetailComponent';
@@ -13,13 +15,14 @@ import Login from './LoginComponent';
 import Myprofile from './MyprofileComponent';
 import Mycart from './MycartComponent';
 import Myorders from './MyordersComponent';
+import Footer from './FooterComponent';
 
 class Main extends Component {
   render() {
     return (
       <div className="body-customer">
         <Menu />
-        <Inform />
+
 
         <Routes>
           <Route path="/" element={<Navigate replace to="/home" />} />
@@ -39,7 +42,9 @@ class Main extends Component {
           <Route path="/mycart" element={<Mycart />} />
           <Route path="/myorders" element={<Myorders />} />
         </Routes>
+        <Footer />
       </div>
+      
     );
   }
 }

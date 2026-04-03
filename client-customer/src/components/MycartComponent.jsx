@@ -3,14 +3,13 @@ import MyContext from '../contexts/MyContext';
 import CartUtil from '../utils/CartUtil';
 import axios from 'axios';
 import withRouter from '../utils/withRouter';
-
 class Mycart extends Component {
   static contextType = MyContext;
 
   render() {
     const mycart = this.context.mycart.map((item, index) => {
       return (
-        <tr key={item.product._id} className="datatable">
+        <tr key={item.product._id} className="datatable" style={{ textAlign: 'center' }}>
           <td>{index + 1}</td>
           <td>{item.product._id}</td>
           <td>{item.product.name}</td>
@@ -27,7 +26,7 @@ class Mycart extends Component {
           <td>{item.quantity}</td>
           <td>{item.product.price * item.quantity}</td>
           <td>
-            <span
+            <span style={{ color: 'red', fontWeight: 'bold' }}
               className="link"
               onClick={() =>
                 this.lnkRemoveClick(item.product._id)
@@ -44,7 +43,7 @@ class Mycart extends Component {
       <div className="align-center">
         <h2 className="text-center">ITEM LIST</h2>
 
-        <table className="datatable" border="1">
+        <table className="datatable" border="1" style={{ color: 'black' }}>
           <tbody>
             <tr className="datatable">
               <th>No.</th>
@@ -60,13 +59,12 @@ class Mycart extends Component {
 
             {mycart}
 
-            <tr>
+            <tr style={{ color: 'black'}}>
               <td colSpan="6"></td>
               <td>Total</td>
               <td>{CartUtil.getTotal(this.context.mycart)}</td>
               <td>
-                <span
-                  className="link"
+                <span className="checkout-button"
                   onClick={() => this.lnkCheckoutClick()}
                 >
                   CHECKOUT
@@ -95,6 +93,12 @@ class Mycart extends Component {
 
   // checkout
   lnkCheckoutClick() {
+    if (!this.context.token) { // Kiểm tra nếu chưa đăng nhập
+      window.alert('Please login to proceed with checkout');
+      this.props.navigate('/login'); // Chuyển hướng đến trang đăng nhập
+      return;
+    }
+
     if (window.confirm('ARE YOU SURE?')) {
       if (this.context.mycart.length > 0) {
         const total = CartUtil.getTotal(this.context.mycart);
@@ -104,7 +108,7 @@ class Mycart extends Component {
         if (customer) {
           this.apiCheckout(total, items, customer);
         } else {
-          this.props.navigate('/login');
+          alert('Customer data not available');
         }
       } else {
         alert('Your cart is empty');
@@ -124,8 +128,8 @@ class Mycart extends Component {
 
       if (result) {
         alert('OK BABY!');
-        this.context.setMycart([]);
-        this.props.navigate('/home');
+        this.context.setMycart([]); // Xóa giỏ hàng sau khi thanh toán thành công
+        this.props.navigate('/home'); // Chuyển hướng về trang chủ
       } else {
         alert('SORRY BABY!');
       }
@@ -133,5 +137,4 @@ class Mycart extends Component {
   }
 }
 
-const MycartWithRouter = withRouter(Mycart);
-export default MycartWithRouter;
+export default Mycart;
